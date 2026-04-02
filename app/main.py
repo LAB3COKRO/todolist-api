@@ -1,3 +1,4 @@
+import logging
 from typing import Generator, List
 
 from fastapi import Depends, FastAPI, HTTPException, status
@@ -6,9 +7,17 @@ from sqlalchemy.orm import Session
 from . import models, schemas
 from .database import Base, SessionLocal, engine
 
-Base.metadata.create_all(bind=engine)
-
 app = FastAPI(title="To-do List API", version="1.0.0")
+logger = logging.getLogger(__name__)
+
+
+@app.on_event("startup")
+def startup_event() -> None:
+    # Prevent total app crash on boot if DB is temporarily unreachable.
+    try:
+        Base.metadata.create_all(bind=engine)
+    except Exception:
+        logger.exception("Database initialization failed during startup.")
 
 
 def get_db() -> Generator[Session, None, None]:
