@@ -1,0 +1,11 @@
+aws_region           = "ap-southeast-1"
+project_name         = "todo-api"
+allowed_ingress_cidr = "0.0.0.0/0"
+ec2_instance_type    = "t3.micro"
+ec2_key_name         = "my-keypair"
+
+db_name              = "todolist"
+db_username          = "admin"
+db_password          = "GantiPasswordKuat123!"
+db_instance_class    = "db.t3.micro"
+db_allocated_storage = 20
